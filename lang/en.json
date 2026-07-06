@@ -85,6 +85,7 @@
       "repointFailHint": "The optimized file was written, but these document fields could not be repointed (the write was rejected or silently ignored). Their references still point at the original. Re-link manually, or report the field name shown.",
       "cleanupTitle": "Orphaned originals",
       "cleanupHint": "These originals now have an optimized twin and are no longer referenced. Foundry has no file-delete API, so remove them manually once you have verified the world.",
+      "cleanupDownload": "Download as .txt",
       "btnScan": "Scan & dry-run",
       "btnApply": "Apply (convert + repoint)",
       "btnCancel": "Cancel",

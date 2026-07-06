@@ -34,6 +34,7 @@ export class OptimizerApp extends HandlebarsApplicationMixin(ApplicationV2) {
       apply: OptimizerApp.#onApply,
       cancel: OptimizerApp.#onCancel,
       cleanup: OptimizerApp.#onCleanup,
+      cleanupDownload: OptimizerApp.#onCleanupDownload,
       reset: OptimizerApp.#onReset,
     },
   };
@@ -76,6 +77,7 @@ export class OptimizerApp extends HandlebarsApplicationMixin(ApplicationV2) {
       progress: this.#progress,
       summary: this.#summary ? this.#viewSummary(this.#summary) : null,
       orphans: this.#orphans,
+      orphansText: this.#orphans?.map((o) => o.src).join("\n") ?? "",
       busy: this.#phase === "scanning" || this.#phase === "running",
     };
   }
@@ -165,6 +167,9 @@ export class OptimizerApp extends HandlebarsApplicationMixin(ApplicationV2) {
         .querySelectorAll("input.bmo-file-select")
         .forEach((b) => (b.checked = all.checked));
     });
+    this.element
+      .querySelector("textarea.bmo-orphans-text")
+      ?.addEventListener("click", (ev) => ev.target.select());
   }
 
   /* ------------------------------------------------------------------ */
@@ -276,6 +281,18 @@ export class OptimizerApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     this.#phase = this.#summary ? "done" : "preview";
     await this.#render();
+  }
+
+  static #onCleanupDownload() {
+    if (!this.#orphans?.length) return;
+    const text = this.#orphans.map((o) => o.src).join("\n");
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "bmo-cleanup-report.txt";
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   static async #onReset() {

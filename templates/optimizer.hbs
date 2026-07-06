@@ -123,9 +123,10 @@
     <div class="bmo-orphans">
       <h3>{{localize "BMO.app.cleanupTitle"}} ({{orphans.length}})</h3>
       <p class="notes">{{localize "BMO.app.cleanupHint"}}</p>
-      <ul>
-        {{#each orphans}}<li><code>{{this.src}}</code></li>{{/each}}
-      </ul>
+      <textarea class="bmo-orphans-text" readonly rows="8">{{orphansText}}</textarea>
+      <button type="button" class="bmo-orphans-download" data-action="cleanupDownload">
+        <i class="fa-solid fa-download"></i> {{localize "BMO.app.cleanupDownload"}}
+      </button>
     </div>
   {{/if}}
 
